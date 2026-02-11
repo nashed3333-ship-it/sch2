@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - SecureChat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome {{ current_user.username }}</h1>
+
+        <h3>Add Friend</h3>
+        <form method="POST">
+            <input type="text" name="friend" placeholder="Friend Username" required>
+            <button type="submit">Add Friend</button>
+        </form>
+
+        <h3>Your Friends</h3>
+        <ul>
+            {% for friend in friends %}
+                <li>
+                    <a href="{{ url_for('chat', username=friend[0]) }}">
+                        {{ friend[0] }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+
+        <br>
+        <a href="{{ url_for('logout') }}">Logout</a>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <p>{{ message }}</p>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+    </div>
+</body>
+</html>
